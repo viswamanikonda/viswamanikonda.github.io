@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viswa V. Manikonda | Public Health Portfolio</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0F6E56; --teal-light: #E1F5EE; --teal-mid: #1D9E75; --teal-dark: #085041;
+    --navy: #042C53; --blue-light: #E6F1FB; --blue-mid: #185FA5;
+    --gray-light: #F1EFE8; --gray-dark: #2C2C2A;
+    --text: #1a1a1a; --text-muted: #5F5E5A; --border: #e0ddd6; --white: #fff; --radius: 10px;
+  }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; line-height: 1.7; color: var(--text); background: #f8f7f4; }
+  nav { position: sticky; top: 0; background: var(--white); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; }
+  nav ul { display: flex; list-style: none; max-width: 1040px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+  nav a { display: block; padding: 0.9rem 1rem; text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text-muted); white-space: nowrap; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  nav a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 60%, var(--teal-mid) 100%); color: white; padding: 5rem 2rem 4rem; text-align: center; }
+  .avatar { width: 88px; height: 88px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 2.5px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; color: white; margin: 0 auto 1.5rem; }
+  .hero h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .hero .creds { font-size: 1rem; opacity: 0.85; margin-bottom: 1.5rem; }
+  .hero .tagline { font-size: 1.05rem; max-width: 580px; margin: 0 auto 2rem; opacity: 0.9; line-height: 1.6; }
+  .hero-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-links a { display: inline-flex; align-items: center; gap: 6px; padding: 0.55rem 1.2rem; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; transition: all .15s; }
+  .btn-p { background: white; color: var(--navy); }
+  .btn-p:hover { background: #eef5ff; }
+  .btn-o { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.5); }
+  .btn-o:hover { background: rgba(255,255,255,0.1); }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3.5rem 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .sl { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
+  .st { font-size: 1.55rem; font-weight: 600; color: var(--gray-dark); margin-bottom: 2rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+  .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sc { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+  .sc .num { font-size: 1.8rem; font-weight: 600; color: var(--teal); line-height: 1; }
+  .sc .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .cc { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; border-top: 3px solid var(--teal); }
+  .cc h4 { font-size: 13px; font-weight: 600; color: var(--teal-dark); margin-bottom: 0.6rem; }
+  .cc p { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--teal-light); }
+  .tli { display: grid; grid-template-columns: 20px 1fr; gap: 1.2rem; margin-bottom: 2.2rem; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 2.5px solid var(--teal); margin-top: 4px; position: relative; z-index: 1; }
+  .dot.now { background: var(--teal); }
+  .tlc { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .tlh { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+  .tlt { font-weight: 600; font-size: 15px; color: var(--gray-dark); }
+  .tlo { font-size: 13px; color: var(--teal); margin-top: 2px; }
+  .tld { font-size: 11.5px; font-weight: 500; color: var(--text-muted); background: var(--gray-light); padding: 3px 9px; border-radius: 20px; flex-shrink: 0; }
+  .tlb { margin-top: 0.9rem; }
+  .tlb ul { padding-left: 1.1rem; }
+  .tlb li { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.6; }
+  .tlb li::marker { color: var(--teal); }
+  .tab-bar { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .tab-btn { padding: 0.65rem 1.1rem; font-size: 13px; font-weight: 500; color: var(--text-muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
+  .tab-btn:hover { color: var(--teal); }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .pc { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; transition: box-shadow .15s; }
+  .pc:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .ptag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 20px; margin-bottom: 0.8rem; }
+  .t-teal   { background: var(--teal-light); color: var(--teal-dark); }
+  .t-blue   { background: var(--blue-light); color: var(--blue-mid); }
+  .t-amber  { background: #FAEEDA; color: #633806; }
+  .t-coral  { background: #FAECE7; color: #993C1D; }
+  .t-purple { background: #EEEDFE; color: #3C3489; }
+  .t-pink   { background: #FBEAF0; color: #72243E; }
+  .t-gray   { background: var(--gray-light); color: var(--gray-dark); }
+  .pc h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.5rem; color: var(--gray-dark); line-height: 1.4; }
+  .pc p { font-size: 13px; color: var(--text-muted); flex: 1; line-height: 1.6; }
+  .pm { margin-top: 1rem; font-size: 12px; color: var(--text-muted); border-top: 0.5px solid var(--border); padding-top: 0.7rem; }
+  .pm strong { color: var(--teal-dark); }
+  .feat { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 2rem; border-left: 4px solid var(--teal); margin-bottom: 1.5rem; }
+  .fbadge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; background: var(--teal); color: white; margin-bottom: 0.8rem; }
+  .feat h3 { font-size: 1.1rem; font-weight: 600; color: var(--gray-dark); margin-bottom: 0.3rem; }
+  .feat .sub { color: var(--teal); font-size: 13px; margin-bottom: 1rem; }
+  .fg { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 1.2rem 0; }
+  .fp { background: var(--teal-light); border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 12.5px; color: var(--teal-dark); }
+  .fp strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .otbl { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 13px; }
+  .otbl th { background: var(--teal-light); color: var(--teal-dark); font-weight: 600; padding: 8px 12px; text-align: left; font-size: 12px; }
+  .otbl td { padding: 7px 12px; border-bottom: 0.5px solid var(--border); color: var(--text-muted); vertical-align: top; }
+  .otbl tr:last-child td { border-bottom: none; }
+  .otbl tr:hover td { background: #faf9f7; }
+  .rg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+  @media (max-width: 540px) { .rg { grid-template-columns: 1fr; } }
+  .rb { background: var(--gray-light); border-radius: 8px; padding: 0.9rem 1rem; }
+  .rb h5 { font-size: 12px; font-weight: 600; color: var(--teal-dark); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .rb ul { padding-left: 1rem; }
+  .rb li { font-size: 12.5px; color: var(--text-muted); margin-bottom: 3px; }
+  .rb li::marker { color: var(--teal); }
+  details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--teal); user-select: none; padding: 6px 0; }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .edu-grid { grid-template-columns: 1fr; } }
+  .ec { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .ed { font-weight: 600; font-size: 14.5px; color: var(--gray-dark); }
+  .es { font-size: 13px; color: var(--teal); margin: 3px 0; }
+  .ey { font-size: 12px; color: var(--text-muted); }
+  .certgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .ci { background: var(--white); border: 0.5px solid var(--border); border-radius: 8px; padding: 0.9rem 1.1rem; display: flex; align-items: flex-start; gap: 10px; }
+  .cx { font-size: 14px; flex-shrink: 0; margin-top: 2px; color: var(--teal); }
+  .cn { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 12.5px; padding: 4px 12px; background: var(--gray-light); color: var(--gray-dark); border-radius: 20px; border: 0.5px solid var(--border); }
+  .tag.hi { background: var(--teal-light); color: var(--teal-dark); }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .citem { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; text-decoration: none; display: block; transition: border-color .15s, box-shadow .15s; }
+  .citem:hover { border-color: var(--teal); box-shadow: 0 2px 8px rgba(15,110,86,0.1); }
+  .cil { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .civ { font-size: 13.5px; color: var(--teal); font-weight: 500; }
+  footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); background: var(--white); }
+  @media (max-width: 640px) { .hero { padding: 3rem 1.5rem 2.5rem; } .hero h1 { font-size: 1.6rem; } section { padding: 2.5rem 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#competencies">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="avatar">VM</div>
+  <h1>Viswa V. Manikonda</h1>
+  <div class="creds">MBBS, MPH &nbsp;·&nbsp; Philadelphia, PA</div>
+  <p class="tagline">Public health professional with 8+ years of frontline clinical and community experience — specializing in harm reduction, health equity, and community health needs assessment.</p>
+  <div class="hero-links">
+    <a href="mailto:viswamanikonda@gmail.com" class="btn-p">&#9993;&nbsp; Email Me</a>
+    <a href="https://www.linkedin.com/in/viswa-vinay-manikonda-713716231/" target="_blank" rel="noopener" class="btn-o">LinkedIn</a>
+    <a href="tel:5713538466" class="btn-o">&#9990;&nbsp; (571) 353-8466</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="sl">Overview</div>
+    <div class="st">About Me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a physician (MBBS) and MPH graduate of Fairfield University with over 8 years of experience spanning clinical medicine, community outreach, harm reduction, and public health research.</p>
+        <p>Currently I coordinate care for 60–100 unsheltered individuals through a street medicine program — distributing naloxone, facilitating MAT access, and managing complex chronic disease cases. My MPH fieldwork at Nuvance Health deepened my expertise in mixed-methods research, CHNA methodology, and community-engaged program planning.</p>
+        <p>I am seeking roles in public health program management, community health, or clinical research focused on substance use, access to care, and health equity for vulnerable populations.</p>
+      </div>
+      <div class="stat-cards">
+        <div class="sc"><div class="num">8+</div><div class="lbl">Years of clinical &amp; public health experience</div></div>
+        <div class="sc"><div class="num">200+</div><div class="lbl">Naloxone kits distributed monthly</div></div>
+        <div class="sc"><div class="num">10</div><div class="lbl">Qualitative KII interviews conducted</div></div>
+        <div class="sc"><div class="num">11</div><div class="lbl">Academic projects in this portfolio</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencies">
+  <div class="container">
+    <div class="sl">Skills</div>
+    <div class="st">Core Competencies</div>
+    <div class="comp-grid">
+      <div class="cc"><h4>Research &amp; Epidemiology</h4><p>CHNA, NHANES &amp; BRFSS analysis, qualitative coding, semi-structured interviews, thematic analysis, IRB protocols, cross-sectional &amp; mixed methods design</p></div>
+      <div class="cc"><h4>Program &amp; Policy</h4><p>Program implementation &amp; evaluation, logic models, health equity frameworks, CLAS Standards, policy brief writing, stakeholder analysis, CQI feedback loops</p></div>
+      <div class="cc"><h4>Clinical &amp; Care Coordination</h4><p>Care coordination, chronic disease management, harm reduction, MAT facilitation, PHQ-9 &amp; Columbia Protocol screening, overdose prevention</p></div>
+      <div class="cc"><h4>Data &amp; Technology</h4><p>SAS, STATA, SPSS, REDCap, Epic, HMIS, Credible, multivariate regression, logistic regression, Microsoft Office, Google Workspace</p></div>
+      <div class="cc"><h4>Community Engagement</h4><p>Multilingual patient engagement, cross-sector partnership building, stakeholder collaboration, bilingual outreach materials, community health fairs</p></div>
+      <div class="cc"><h4>Communication &amp; Leadership</h4><p>Policy brief writing, stakeholder presentations, grant compliance reporting, negotiation &amp; mediation, interprofessional collaboration, health literacy</p></div>
+    </div>
+    <div style="margin-top:2rem;">
+      <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:0.8rem;">Tools &amp; Software</div>
+      <div class="tags">
+        <span class="tag hi">SAS</span><span class="tag hi">STATA</span><span class="tag hi">SPSS</span>
+        <span class="tag hi">REDCap</span><span class="tag hi">Epic</span><span class="tag hi">HMIS</span>
+        <span class="tag">NHANES</span><span class="tag">BRFSS</span><span class="tag">Microsoft Office</span>
+        <span class="tag">Google Workspace</span><span class="tag">Credible</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="sl">Work History</div>
+    <div class="st">Professional Experience</div>
+    <div class="timeline">
+
+      <div class="tli">
+        <div class="dot now"></div>
+        <div class="tlc">
+          <div class="tlh">
+            <div><div class="tlt">Street Medicine Community Case Manager</div><div class="tlo">Family Service Association of Bucks County &nbsp;·&nbsp; Langhorne, PA</div></div>
+            <span class="tld">July 2025 – Present</span>
+          </div>
+          <div class="tlb"><ul>
+            <li>Lead field-based outreach and care coordination for 60–100 unsheltered individuals through a multidisciplinary street medicine team using trauma-informed, harm-reduction frameworks.</li>
+            <li>Coordinate wraparound services for clients with chronic conditions including diabetes, hypertension, serious mental illness, and substance use disorders; facilitate access to emergency, transitional, and permanent supportive housing.</li>
+            <li>Distribute 200+ naloxone kits monthly; deliver overdose prevention education and link clients to MAT and behavioral health services.</li>
+            <li>Conduct standardized mental health screenings (PHQ-9, Columbia Protocol) and facilitate referrals to crisis stabilization units and outpatient providers.</li>
+            <li>Maintain accurate client documentation and outcome metrics in Epic and HMIS to support grant compliance and quality improvement initiatives.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="tli">
+        <div class="dot"></div>
+        <div class="tlc">
+          <div class="tlh">
+            <div><div class="tlt">Public Health Intern</div><div class="tlo">Nuvance Health – Danbury Hospital &nbsp;·&nbsp; Danbury, CT</div></div>
+            <span class="tld">May 2025 – Aug 2025</span>
+          </div>
+          <div class="tlb"><ul>
+            <li>Led a CHNA integrating BRFSS, ACS Census, and hospital utilization data to identify priority health needs across the service area.</li>
+            <li>Conducted 10 qualitative key informant interviews; performed thematic analysis and synthesized findings into structured reports to inform the Community Health Improvement Plan (CHIP).</li>
+            <li>Designed a program evaluation framework including logic models, measurable outcomes, data collection instruments, and CQI feedback loops.</li>
+            <li>Mapped 30+ cross-sector partner organizations; developed multilingual outreach materials aligned with National CLAS Standards.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="tli">
+        <div class="dot"></div>
+        <div class="tlc">
+          <div class="tlh">
+            <div><div class="tlt">Pharmacy Technician</div><div class="tlo">CVS Pharmacy &nbsp;·&nbsp; Pennsylvania &amp; Virginia</div></div>
+            <span class="tld">Sep 2020 – Feb 2025</span>
+          </div>
+          <div class="tlb"><ul>
+            <li>Provided medication counseling and adherence support for patients on MAT and chronic disease regimens; facilitated warm handoffs to behavioral health and substance use treatment providers.</li>
+            <li>Supported high-volume COVID-19 vaccination campaigns and trained new pharmacy staff on protocols and compliance standards.</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <div class="tli">
+        <div class="dot"></div>
+        <div class="tlc">
+          <div class="tlh">
+            <div><div class="tlt">Physician (MBBS)</div><div class="tlo">Rama Medical College Hospital &nbsp;·&nbsp; Kanpur, India</div></div>
+            <span class="tld">Mar 2017 – Mar 2020</span>
+          </div>
+          <div class="tlb"><ul>
+            <li>Delivered inpatient and outpatient care in internal medicine and preventive health, managing TB, diabetes, hypertension, and other communicable and non-communicable diseases.</li>
+            <li>Designed and led rural immunization campaigns and community health screening programs targeting underserved villages, improving vaccination coverage and health literacy.</li>
+            <li>Supervised medical interns in ward rounds and clinical case discussions, promoting evidence-based interprofessional care.</li>
+          </ul></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="sl">Academic &amp; Professional Work</div>
+    <div class="st">Project Portfolio</div>
+
+    <div class="feat">
+      <span class="fbadge">Featured · MPH Fieldwork</span>
+      <h3>Community Partner &amp; Needs Assessment Report</h3>
+      <div class="sub">Nuvance Health – Danbury Hospital &nbsp;·&nbsp; August 2025 &nbsp;·&nbsp; Preceptor: Kevin McVeigh &nbsp;·&nbsp; Advisor: Dr. Anthony Santella</div>
+      <p style="font-size:13.5px;color:var(--text-muted);max-width:720px;">A mixed-methods community health needs assessment combining CHNA quantitative data with 10 qualitative key informant interviews across community-based organizations in Danbury, CT — conducted to inform Mission Health Day 2025 and the Community Health Improvement Plan.</p>
+      <div class="fg">
+        <div class="fp"><strong>4 Cross-Cutting Themes</strong>Housing instability, mental health gaps, transportation, language barriers</div>
+        <div class="fp"><strong>10 Organizations Interviewed</strong>Healthcare, housing, harm reduction &amp; social services</div>
+        <div class="fp"><strong>3 CHNA Priorities</strong>Mental health/substance misuse, chronic conditions, access to care</div>
+        <div class="fp"><strong>Mixed Methods Design</strong>Cross-sectional integrating BRFSS, ACS, and qualitative data</div>
+      </div>
+      <details style="margin-top:1.5rem;">
+        <summary>&#9660;&nbsp; View Partner Organization Summary</summary>
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <table class="otbl">
+            <thead><tr><th>Organization</th><th>Services</th><th>Population</th><th>Key Barriers</th></tr></thead>
+            <tbody>
+              <tr><td>CT Counseling Centers</td><td>Methadone treatment, mental health</td><td>Opioid use disorder</td><td>Housing instability, limited providers</td></tr>
+              <tr><td>CCAR</td><td>Recovery coaching, volunteer training</td><td>Individuals in recovery</td><td>Housing waitlists, transportation</td></tr>
+              <tr><td>CHD</td><td>Housing case management</td><td>Chronically homeless</td><td>Affordable housing, behavioral health</td></tr>
+              <tr><td>CIFC</td><td>Primary care, dental, behavioral health</td><td>Low-income, Latino, Portuguese</td><td>Financial, transportation, language</td></tr>
+              <tr><td>Apex Community Care</td><td>HIV/Hep C testing, harm reduction</td><td>People who use drugs</td><td>Homelessness, medication lapses</td></tr>
+              <tr><td>RVNA Health</td><td>Home health, hospice, maternal health</td><td>Medicaid/uninsured, rural</td><td>Insurance limits, transportation</td></tr>
+              <tr><td>Catholic Charities</td><td>Homeless outreach, housing</td><td>Housing-insecure individuals</td><td>Affordable housing shortage</td></tr>
+              <tr><td>ARC</td><td>Shelters, food pantry, DV prevention</td><td>Homeless, DV survivors</td><td>Housing costs, lack of detox beds</td></tr>
+              <tr><td>Gun Violence Prevention</td><td>Firearm safety education</td><td>Service area residents</td><td>Youth mental health awareness</td></tr>
+              <tr><td>New Heights</td><td>Non-clinical mental health support</td><td>Adults with mental health concerns</td><td>Stigma, isolation, housing insecurity</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details style="margin-top:1rem;">
+        <summary>&#9660;&nbsp; View Recommendations</summary>
+        <div class="rg" style="margin-top:0.8rem;">
+          <div class="rb"><h5>Short-Term (MHD 2025)</h5><ul><li>Expand outreach using bilingual materials</li><li>Co-locate partner services for better navigation</li><li>Recruit behavioral health providers for on-site screenings</li><li>Provide transportation assistance for attendees</li></ul></div>
+          <div class="rb"><h5>Long-Term Strategies</h5><ul><li>Develop mobile health and outreach units</li><li>Increase evening and weekend clinic hours</li><li>Advocate for affordable housing expansion</li><li>Integrate behavioral health into primary care</li><li>Build sustained inter-agency referral system</li></ul></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(event,'all')">All Projects</button>
+      <button class="tab-btn" onclick="switchTab(event,'res')">Research &amp; Epi</button>
+      <button class="tab-btn" onclick="switchTab(event,'pol')">Policy &amp; Advocacy</button>
+      <button class="tab-btn" onclick="switchTab(event,'prog')">Program Planning</button>
+      <button class="tab-btn" onclick="switchTab(event,'clin')">Clinical &amp; Community</button>
+    </div>
+
+    <div id="all" class="tab-panel active">
+      <div class="pgrid">
+        <div class="pc"><span class="ptag t-blue">Capstone · Quantitative</span><h3>SES and Glycemic Control Among U.S. Adults with Type 2 Diabetes</h3><p>NHANES (2017–2018) cross-sectional study (n=684) using multivariate linear regression to examine how poverty-income ratio and education affect HbA1c. Higher SES independently associated with better glycemic control; Non-Hispanic Black adults showed significantly higher HbA1c than Non-Hispanic Whites after adjusting for BMI, age, and sex.</p><div class="pm"><strong>Methods:</strong> NHANES, multivariate regression, SAS/STATA &nbsp;·&nbsp; <strong>Course:</strong> PUBH 6961 Capstone, Dec 2025</div></div>
+
+        <div class="pc"><span class="ptag t-blue">Quantitative · BRFSS</span><h3>Cost-Related Barriers to Healthcare Access</h3><p>Logistic regression analysis of cost barriers among working-age adults using national BRFSS data. Findings informed targeted policy recommendations for safety-net program expansion and Medicaid outreach strategies for underinsured populations.</p><div class="pm"><strong>Methods:</strong> BRFSS, logistic regression &nbsp;·&nbsp; <strong>Output:</strong> Policy brief</div></div>
+
+        <div class="pc"><span class="ptag t-purple">Literature Review</span><h3>Impact of Social Media on Adolescent Mental Health</h3><p>Systematic review synthesizing 12 peer-reviewed studies (2015–2023) across qualitative, longitudinal, and survey-based designs. Identified nuanced bidirectional effects and critical gaps in context-specific, developmental-stage-targeted research for adolescent mental health interventions.</p><div class="pm"><strong>Papers:</strong> 12 peer-reviewed articles &nbsp;·&nbsp; Feb 2024</div></div>
+
+        <div class="pc"><span class="ptag t-amber">Policy Analysis · Team</span><h3>Community Mental Wellness and Resilience Legislative Policy Analysis</h3><p>Comprehensive analysis of S.1452 CMWRA with stakeholder power mapping (power/interest matrix), values analysis, policy alternatives decision matrix (5 alternatives scored), and recommendation for community-based mental health services. Authored with 4 co-authors.</p><div class="pm"><strong>Course:</strong> NURS 7605 Advanced Health Policy &nbsp;·&nbsp; June 2024</div></div>
+
+        <div class="pc"><span class="ptag t-amber">Policy Brief · Opinion</span><h3>Assault Weapons Legislation — Public Health Perspective</h3><p>Evidence-based opinion analysis of H.R. 1808 Assault Weapons Ban of 2022. Applied epidemiological and public health framing to gun violence data; argued for balanced firearm regulation combining restrictions with background checks, mental health screening, and responsible licensing.</p><div class="pm"><strong>Framework:</strong> Public health &amp; policy &nbsp;·&nbsp; November 2022</div></div>
+
+        <div class="pc"><span class="ptag t-amber">Health Systems</span><h3>Comparative Healthcare Systems — United States vs. India</h3><p>Analyzed organizational structure, payment models (fee-for-service vs. Ayushman Bharat), regulatory frameworks, and disparity reduction strategies across both systems. Drew actionable lessons for U.S. safety-net care reform from India's community health model.</p><div class="pm"><strong>Course:</strong> HCAD 6100 Intro to US Healthcare System &nbsp;·&nbsp; June 2024</div></div>
+
+        <div class="pc"><span class="ptag t-teal">Program Planning · CLAS</span><h3>Culturally Competent Healthcare Systems Intervention (CCHSI)</h3><p>Full 12-month program plan for a CLAS-aligned provider training intervention in Bridgeport, CT — where 43% of households speak a language other than English. Includes SMARTIE objectives, logic model, Gantt chart, zero-based budget ($48,950), and stakeholder engagement plan with HIA and Yale New Haven Health System.</p><div class="pm"><strong>Course:</strong> PUBH 5303 Program Planning &amp; Evaluation &nbsp;·&nbsp; April 2025</div></div>
+
+        <div class="pc"><span class="ptag t-coral">Environmental Health</span><h3>Climate Change and Environmental Justice</h3><p>Final paper connecting climate health disparity research to street medicine fieldwork observations — arguing that climate change functions as an inequity multiplier. Grounded in personal experience with unsheltered clients and proposed NEHA-focused recommendations for climate-resilient, equity-centered public health systems.</p><div class="pm"><strong>Course:</strong> Environmental Health &nbsp;·&nbsp; December 2025</div></div>
+
+        <div class="pc"><span class="ptag t-pink">Social &amp; Behavioral Health</span><h3>Social Ecological Model — TB, Mental Health Stigma &amp; Vaccine Hesitancy in Immigrant Communities</h3><p>Applied the five-level SEM framework to three public health issues facing immigrant communities: tuberculosis, mental health stigma, and vaccine hesitancy. Proposed multilevel interventions from individual belief change through structural policy reform.</p><div class="pm"><strong>Course:</strong> NURS 7611 Social &amp; Behavioral Determinants of Health &nbsp;·&nbsp; Oct 2024</div></div>
+
+        <div class="pc"><span class="ptag t-coral">Interprofessional Practice</span><h3>Interprofessional Collaboration to Address Homelessness and Health</h3><p>Practice memo from street medicine fieldwork in Bucks County documenting shared barriers between healthcare and non-healthcare professionals. Recommended relational coordination strategies (shared goals, mutual respect, open communication) to improve outcomes for people experiencing homelessness.</p><div class="pm"><strong>Course:</strong> PUBH 6951 Fieldwork &amp; Leadership Seminar &nbsp;·&nbsp; August 2025</div></div>
+
+        <div class="pc"><span class="ptag t-gray">Leadership &amp; Policy</span><h3>Negotiation and Mediation — Food Insecurity in Bucks County</h3><p>Professional memo to the Bucks County Department of Health Director proposing negotiation and mediation frameworks to address two food insecurity challenges: fragmented stakeholder coordination across food pantries and community mistrust of assistance programs among immigrant and low-income populations.</p><div class="pm"><strong>Course:</strong> PUBH 6951 Fieldwork &amp; Leadership Seminar &nbsp;·&nbsp; July 2025</div></div>
+      </div>
+    </div>
+
+    <div id="res" class="tab-panel">
+      <div class="pgrid">
+        <div class="pc"><span class="ptag t-blue">Capstone · Quantitative</span><h3>SES and Glycemic Control Among U.S. Adults with Type 2 Diabetes</h3><p>NHANES (2017–2018) cross-sectional study (n=684) using multivariate linear regression. Higher SES independently associated with better glycemic control; racial disparities identified even after covariate adjustment.</p><div class="pm"><strong>Methods:</strong> NHANES, multivariate regression &nbsp;·&nbsp; PUBH 6961 Capstone, Dec 2025</div></div>
+        <div class="pc"><span class="ptag t-blue">Quantitative · BRFSS</span><h3>Cost-Related Barriers to Healthcare Access</h3><p>Logistic regression analysis of cost barriers among working-age adults. Findings informed policy recommendations for safety-net expansion.</p><div class="pm"><strong>Methods:</strong> BRFSS, logistic regression</div></div>
+        <div class="pc"><span class="ptag t-purple">Literature Review</span><h3>Impact of Social Media on Adolescent Mental Health</h3><p>Systematic review of 12 peer-reviewed studies identifying nuanced bidirectional effects and critical gaps in developmental-stage-targeted research.</p><div class="pm"><strong>Papers:</strong> 12 peer-reviewed articles &nbsp;·&nbsp; Feb 2024</div></div>
+      </div>
+    </div>
+
+    <div id="pol" class="tab-panel">
+      <div class="pgrid">
+        <div class="pc"><span class="ptag t-amber">Policy Analysis · Team</span><h3>Community Mental Wellness and Resilience Legislative Policy Analysis</h3><p>Analysis of S.1452 CMWRA with stakeholder power mapping, values analysis, and decision matrix across 5 policy alternatives. Recommended community-based mental health integration model.</p><div class="pm"><strong>Course:</strong> NURS 7605 Advanced Health Policy &nbsp;·&nbsp; June 2024</div></div>
+        <div class="pc"><span class="ptag t-amber">Policy Brief · Opinion</span><h3>Assault Weapons Legislation — Public Health Perspective</h3><p>Evidence-based analysis of H.R. 1808 applying epidemiological framing to gun violence data. Argued for balanced regulation with background checks and mental health screening.</p><div class="pm"><strong>Framework:</strong> Public health &amp; policy &nbsp;·&nbsp; November 2022</div></div>
+        <div class="pc"><span class="ptag t-amber">Health Systems</span><h3>Comparative Healthcare Systems — United States vs. India</h3><p>Compared organizational structures, payment models, and disparity reduction strategies across both systems with actionable lessons for U.S. reform.</p><div class="pm"><strong>Course:</strong> HCAD 6100 &nbsp;·&nbsp; June 2024</div></div>
+      </div>
+    </div>
+
+    <div id="prog" class="tab-panel">
+      <div class="pgrid">
+        <div class="pc"><span class="ptag t-teal">Program Planning · CLAS</span><h3>Culturally Competent Healthcare Systems Intervention (CCHSI)</h3><p>Full 12-month program plan with SMARTIE objectives, logic model, Gantt chart, and zero-based budget ($48,950) for a CLAS provider training intervention in Bridgeport, CT — partnered with HIA and Yale New Haven Health System.</p><div class="pm"><strong>Course:</strong> PUBH 5303 Program Planning &amp; Evaluation &nbsp;·&nbsp; April 2025</div></div>
+      </div>
+    </div>
+
+    <div id="clin" class="tab-panel">
+      <div class="pgrid">
+        <div class="pc"><span class="ptag t-coral">Environmental Health</span><h3>Climate Change and Environmental Justice</h3><p>Connects climate disparity research to street medicine fieldwork; proposes NEHA-focused recommendations for climate-resilient, equity-centered public health systems with real-world grounding in unsheltered population work.</p><div class="pm"><strong>Course:</strong> Environmental Health &nbsp;·&nbsp; December 2025</div></div>
+        <div class="pc"><span class="ptag t-pink">Social &amp; Behavioral Health</span><h3>Social Ecological Model — TB, Mental Health Stigma &amp; Vaccine Hesitancy in Immigrant Communities</h3><p>Applied five-level SEM to propose multilevel interventions targeting individual beliefs, social networks, community norms, organizations, and policy for three immigrant health issues.</p><div class="pm"><strong>Course:</strong> NURS 7611 &nbsp;·&nbsp; Oct 2024</div></div>
+        <div class="pc"><span class="ptag t-coral">Interprofessional Practice</span><h3>Interprofessional Collaboration to Address Homelessness and Health</h3><p>Practice memo from street medicine fieldwork documenting shared barriers and recommending relational coordination strategies to improve outcomes for unsheltered populations.</p><div class="pm"><strong>Course:</strong> PUBH 6951 &nbsp;·&nbsp; August 2025</div></div>
+        <div class="pc"><span class="ptag t-gray">Leadership &amp; Policy</span><h3>Negotiation and Mediation — Food Insecurity in Bucks County</h3><p>Memo to Bucks County Health Director proposing mediation strategies to address food access fragmentation and community mistrust among immigrant and low-income populations.</p><div class="pm"><strong>Course:</strong> PUBH 6951 &nbsp;·&nbsp; July 2025</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="sl">Academic Background</div>
+    <div class="st">Education</div>
+    <div class="edu-grid">
+      <div class="ec"><div class="ed">Master of Public Health (MPH)</div><div class="es">Fairfield University &nbsp;·&nbsp; Fairfield, CT</div><div class="ey">Graduated December 2025</div></div>
+      <div class="ec"><div class="ed">Bachelor of Medicine &amp; Bachelor of Surgery (MBBS)</div><div class="es">Dr. B.R. Ambedkar University &nbsp;·&nbsp; India</div><div class="ey">Graduated 2017</div></div>
+    </div>
+    <div style="margin-top:2rem;">
+      <div style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:1rem;">Certifications &amp; Training</div>
+      <div class="certgrid">
+        <div class="ci"><span class="cx">&#10003;</span><span class="cn">CITI Program – Human Subjects Research &amp; Good Clinical Practice</span></div>
+        <div class="ci"><span class="cx">&#10003;</span><span class="cn">HIPAA Compliance Certification</span></div>
+        <div class="ci"><span class="cx">&#10003;</span><span class="cn">Evidence-Based Public Health (EBPH)</span></div>
+        <div class="ci"><span class="cx">&#10003;</span><span class="cn">Public Health Program Evaluation</span></div>
+        <div class="ci"><span class="cx">&#10003;</span><span class="cn">Adult &amp; Pediatric First Aid / CPR / AED – American Red Cross</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="sl">Get in Touch</div>
+    <div class="st">Contact</div>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;max-width:500px;">Open to public health program management, community health, and clinical research roles. Feel free to reach out.</p>
+    <div class="cgrid">
+      <a href="mailto:viswamanikonda@gmail.com" class="citem"><div class="cil">Email</div><div class="civ">viswamanikonda@gmail.com</div></a>
+      <a href="tel:5713538466" class="citem"><div class="cil">Phone</div><div class="civ">(571) 353-8466</div></a>
+      <a href="https://www.linkedin.com/in/viswa-vinay-manikonda-713716231/" target="_blank" rel="noopener" class="citem"><div class="cil">LinkedIn</div><div class="civ">viswa-vinay-manikonda</div></a>
+      <div class="citem" style="cursor:default;"><div class="cil">Location</div><div class="civ" style="color:var(--text);">Philadelphia, PA</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Viswa V. Manikonda, MBBS, MPH &nbsp;·&nbsp; Public Health Portfolio &nbsp;·&nbsp; Fairfield University &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+function switchTab(e, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
